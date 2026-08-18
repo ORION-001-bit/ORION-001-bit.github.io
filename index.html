@@ -207,6 +207,43 @@
         padding: 10px;
       }
 
+      /* ── Spotlight Text Animation ── */
+      .spotlight-text {
+        font-size: 3.5rem;
+        font-weight: 900;
+        color: rgba(0, 0, 0, 0.5); /* Semi-transparent dark to contrast with the blue background */
+        position: relative;
+        cursor: pointer;
+        text-align: left; /* Aligned left to match your other text, or you can change to center! */
+        margin: 20px 0;
+        display: inline-block;
+      }
+
+      .spotlight-text::before {
+        content: "❦ ɳεσɳ-เ ❦"; /* Must perfectly match the HTML text */
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        color: transparent;
+        background: radial-gradient(
+          circle 100px at var(--x, 50%) var(--y, 50%), 
+          rgba(255, 255, 255, 1) 0%, 
+          rgba(255, 255, 255, 0.3) 50%,
+          transparent 100%
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+        opacity: 0; 
+        transition: opacity 0.3s ease;
+        pointer-events: none; 
+      }
+
+      .spotlight-text:hover::before {
+        opacity: 1;
+      }
+
       /* ── Glassmorphism Card ── */
       .glass-card {
         background: var(--glass-bg);
@@ -297,6 +334,9 @@
         />
 
         <p>My first HTML creation<span class="cursor">_</span></p>
+
+        <!-- 🌟 Here is your new glowing name! 🌟 -->
+        <div class="spotlight-text">❦ ɳεσɳ-เ ❦</div>
 
         <div class="japanese-text">
          SHI- BE MOVING <br/>
@@ -443,6 +483,24 @@
 
       window.addEventListener("scroll", reveal);
       reveal();
+
+      // 🌟 SPOTLIGHT SCRIPT 🌟
+      // Tracks the mouse position over your new text element!
+      const textElement = document.querySelector('.spotlight-text');
+      
+      if (textElement) {
+        textElement.addEventListener('mousemove', (event) => {
+          const rect = textElement.getBoundingClientRect();
+          const x = event.clientX - rect.left;
+          const y = event.clientY - rect.top;
+          
+          textElement.style.setProperty('--x', `${x}px`);
+          textElement.style.setProperty('--y', `${y}px`);
+        });
+      }
+
     </script>
   </body>
 </html>
+
+      
